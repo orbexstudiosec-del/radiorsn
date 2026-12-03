@@ -43,6 +43,7 @@ if (!isset($pageTitle)) {
         <li class="nav-item"><a class="nav-link" href="categorias.php"><i class="bi bi-tags"></i> Categorías</a></li>
         <li class="nav-item"><a class="nav-link" href="programacion.php"><i class="bi bi-calendar-week"></i> Programación</a></li>
         <li class="nav-item"><a class="nav-link" href="sliders.php"><i class="bi bi-images"></i> Slider</a></li>
+        <li class="nav-item"><a class="nav-link" href="configuracion.php"><i class="bi bi-gear"></i> Configuración</a></li>
         <li class="nav-item"><a class="nav-link" href="perfil.php"><i class="bi bi-person-circle"></i> Mi perfil</a></li>
         <li class="nav-item"><a class="nav-link" href="../index.php" target="_blank"><i class="bi bi-box-arrow-up-right"></i> Ver sitio</a></li>
         <li class="nav-item"><a class="nav-link" href="logout.php"><i class="bi bi-box-arrow-right"></i> Salir</a></li>

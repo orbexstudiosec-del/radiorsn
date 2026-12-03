@@ -21,7 +21,7 @@ ob_start();
 ?>
 
 <!-- ===== SLIDER ===== -->
-<?php $hayTv = TV_STREAM_URL !== ''; ?>
+<?php $tvUrl = urlStreamTv(); $hayTv = $tvUrl !== ''; ?>
 <?php if (!empty($sliders) || $hayTv): ?>
 <section id="inicio" class="<?= $hayTv ? 'hero-with-tv' : '' ?>">
   <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
@@ -43,7 +43,7 @@ ob_start();
                   <i class="bi bi-volume-mute-fill"></i> Activar sonido
                 </button>
                 <video id="tvPlayer" class="video-js vjs-big-play-centered vjs-16-9" playsinline preload="none">
-                  <source src="<?= h(TV_STREAM_URL) ?>" type="application/x-mpegURL">
+                  <source src="<?= h($tvUrl) ?>" type="application/x-mpegURL">
                 </video>
               </div>
             </div>

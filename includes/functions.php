@@ -213,6 +213,63 @@ function getSliderPorId(int $id): ?array
 const SLIDER_FONDOS = ['slide-bg-1', 'slide-bg-2', 'slide-bg-3', 'slide-bg-4'];
 
 /* ============================================================
+ *  Ajustes editables desde el panel (tabla `ajustes`, clave => valor)
+ *  La tabla se crea sola la primera vez que se guarda un ajuste desde el
+ *  panel. Mientras no exista, o si una clave no está guardada, se usan los
+ *  valores por defecto de includes/config.php.
+ * ============================================================ */
+
+/** Todos los ajustes guardados (se consultan una sola vez por petición). */
+function getAjustes(): array
+{
+    static $cache = null;
+    if ($cache === null) {
+        $cache = [];
+        try {
+            $filas = getPDO()->query('SELECT clave, valor FROM ajustes')->fetchAll();
+            foreach ($filas as $fila) {
+                $cache[$fila['clave']] = (string)$fila['valor'];
+            }
+        } catch (PDOException $e) {
+            // La tabla aún no existe: se usan los valores por defecto.
+        }
+    }
+    return $cache;
+}
+
+/** Valor de un ajuste, o $porDefecto si nunca se guardó desde el panel. */
+function getAjuste(string $clave, string $porDefecto = ''): string
+{
+    $ajustes = getAjustes();
+    return array_key_exists($clave, $ajustes) ? $ajustes[$clave] : $porDefecto;
+}
+
+/** Guarda (o actualiza) un ajuste, creando la tabla si todavía no existe. */
+function guardarAjuste(string $clave, string $valor): void
+{
+    $pdo = getPDO();
+    $pdo->exec('CREATE TABLE IF NOT EXISTS ajustes (
+        clave VARCHAR(64) NOT NULL PRIMARY KEY,
+        valor TEXT NOT NULL,
+        actualizado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci');
+    $stmt = $pdo->prepare('INSERT INTO ajustes (clave, valor) VALUES (?, ?) ON DUPLICATE KEY UPDATE valor = VALUES(valor)');
+    $stmt->execute([$clave, $valor]);
+}
+
+/** URL del stream de audio de la radio (panel > Configuración, o config.php). */
+function urlStreamRadio(): string
+{
+    return getAjuste('stream_url', STREAM_URL);
+}
+
+/** URL HLS (.m3u8) de la TV en vivo; vacía = no se muestra el video. */
+function urlStreamTv(): string
+{
+    return getAjuste('tv_stream_url', TV_STREAM_URL);
+}
+
+/* ============================================================
  *  Imágenes optimizadas (WebP redimensionado)
  *  Las versiones livianas se generan la primera vez que se piden y se
  *  guardan en uploads/<carpeta>/opt/. Si algo falla (sin GD, imagen

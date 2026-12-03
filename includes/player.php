@@ -5,7 +5,8 @@
  * y el audio no se interrumpa al cambiar de página.
  */
 ?>
-<div class="radio-player fixed-bottom" id="radioPlayer" data-stream="<?= h(STREAM_URL) ?>">
+<?php $radioUrl = urlStreamRadio(); ?>
+<div class="radio-player fixed-bottom" id="radioPlayer" data-stream="<?= h($radioUrl) ?>">
   <div class="container">
     <div class="d-flex align-items-center gap-3 py-2">
       <button type="button" class="btn btn-play" id="btnPlay" aria-label="Reproducir">
@@ -26,6 +27,6 @@
     </div>
   </div>
   <audio id="audioStream" preload="none">
-    <source src="<?= h(STREAM_URL) ?>">
+    <source src="<?= h($radioUrl) ?>">
   </audio>
 </div>

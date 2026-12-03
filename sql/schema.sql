@@ -71,6 +71,14 @@ CREATE TABLE IF NOT EXISTS visitas (
   INDEX idx_pagina (pagina)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+-- Ajustes editables desde el panel (Configuración): enlaces de radio y TV.
+-- El sitio también la crea solo al guardar desde el panel por primera vez.
+CREATE TABLE IF NOT EXISTS ajustes (
+  clave VARCHAR(64) NOT NULL PRIMARY KEY,
+  valor TEXT NOT NULL,
+  actualizado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- ============================================================
 -- Datos: esto es una foto exacta del contenido tal como está
 -- funcionando ahora mismo (noticias, categorías, programación,
